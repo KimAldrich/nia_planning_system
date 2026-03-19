@@ -27,6 +27,7 @@ class RpWsisController extends Controller
     public function process(Request $request, $id)
     {
         $resolution = Resolution::findOrFail($id);
+        $message = "";
 
         $request->validate([
             'action' => 'required|in:approve,revise',
